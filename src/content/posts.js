@@ -11,6 +11,48 @@
 
 export const posts = [
 	{
+		slug: 'grok-inbox-digest',
+		draft: false,
+		title: 'Build an Inbox Digest with Grok',
+		description: 'Give Grok three sample emails and a reusable prompt, then check whether the digest gets each action and deadline right.',
+		published: '2026-12-02',
+		updated: '2026-12-02',
+		project: null,
+		tags: ['Grok Bot', 'Automation', 'Productivity'],
+		answer: 'Paste a small batch of emails into Grok and ask for one row per message. Keep the message ID, requested action and deadline together so you can check each row against its source.',
+		sections: [
+			{
+				heading: 'Try it with three sample emails',
+				blocks: [
+					{type: 'p', text: 'Open a new Grok chat. For this exercise, copy the fictional emails below. You can do the whole walkthrough by pasting text, without connecting a mailbox.'},
+					{type: 'code', lang: 'text', text: '[A] Please send the revised invoice by Friday.\n[B] The December newsletter is ready to read.\n[C] Can you review the proposal? We have not set a deadline yet.'},
+				],
+			},
+			{
+				heading: 'Ask for a digest you can check',
+				blocks: [
+					{type: 'p', text: 'Paste this instruction above the emails and send them together. Keeping the original wording for dates makes it easier to spot a guess.'},
+					{type: 'code', lang: 'text', text: 'Return one row per email, in the original order.\nColumns: ID | action explicitly requested | deadline for that action.\nIf there is no request, write “No action”. If there is no deadline, write “Not stated”.\nCopy any deadline as written. Do not turn a relative date into a calendar date.'},
+				],
+			},
+			{
+				heading: 'Compare your result with the answer key',
+				blocks: [
+					{type: 'p', text: 'The rows below are the expected answers for these sample emails. Your wording can differ. Check whether the action and date still belong to the right message.'},
+					{type: 'list', items: ['A | Send the revised invoice | Friday', 'B | No action | Not stated', 'C | Review the proposal | Not stated']},
+					{type: 'p', text: 'December describes the newsletter issue in B. If it shows up as a deadline, the digest has turned a date mention into a task. Try changing just the last email to “Can you review the proposal by Wednesday?” and run it again. Only the deadline in row C should change.'},
+				],
+			},
+			{
+				heading: 'Use the digest for your next inbox review',
+				blocks: [
+					{type: 'p', text: 'Choose a few messages you can share, remove personal details and give each one a short ID. Keep the source emails open while you review the digest. If two messages discuss the same invoice, use the IDs to trace which sender asked for which change.'},
+					{type: 'p', text: 'This gives you a repeatable manual review. If you want to choose another recurring task, the [Grok Bot use cases guide](/blog/grok-bot-use-cases-automate-work/) covers eight workflows and how to decide which actions need approval.'},
+				],
+			},
+		],
+	},
+	{
 		slug: 'how-to-test-llm-app-evals-ci',
 		draft: false,
 		title: 'How to Test an LLM App: Evals That Run in CI',
@@ -183,7 +225,7 @@ jobs:
 		description: 'What Grok Bot is, eight workflows people have built with it, and a simple way to choose tasks worth automating, with approval steps for sensitive actions.',
 		published: '2026-10-12',
 		publishAt: '2026-10-12T09:00:00+05:00',
-		updated: '2026-10-12',
+		updated: '2026-12-02',
 		project: null,
 		tags: ['Grok Bot', 'AI agents', 'Automation', 'Productivity'],
 		answer:
@@ -302,6 +344,7 @@ needsApproval('somethingNew') // true`,
 			{
 				heading: 'Set it up in a way you can undo',
 				blocks: [
+					{type: 'p', text: 'To try inbox triage before connecting an account, [build an inbox digest with Grok](/blog/grok-inbox-digest/). The exercise includes three sample messages and an answer key for checking deadlines.'},
 					{
 						type: 'list',
 						items: [
